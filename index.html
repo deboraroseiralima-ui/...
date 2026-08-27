@@ -4,8 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Compreendendo o Daltonismo - Portal Acessível</title>
-    <link rel="stylesheet" href="styles.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" aria-hidden="true"></script>
+    <style>
+        /* ESTILO FLAT DESIGN & ACESSIBILIDADE */
+        :root {
+            --bg-color: #F9F9F9;
+            --text-color: #1A1A1A; /* Contraste > 4.5:1 */
+            --primary-color: #005A9C; /* Azul sólido (não depende apenas de cor) */
+            --accent-color: #D9381E;
+            --card-bg: #FFFFFF;
+            --border-color: #222222;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1.1rem; /* Escalabilidade base */
+        }
+
+        /* Link de Salto (Skip Link) */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 10px;
+            background: #000000;
+            color: #FFFFFF;
+            padding: 12px;
+            z-index: 100;
+            text-decoration: underline;
+            font-weight: bold;
+        }
+        .skip-link:focus {
+            top: 10px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            padding: 20px;
+        }
+
+        /* Navegação por Abas */
+        nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            gap: 10px;
+        }
+
+        nav a {
+            color: #FFFFFF;
+            background-color: #003B66;
+            padding: 14px 20px; /* Área de toque ampliada (> 44px) */
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            border: 2px solid transparent;
+        }
+
+        nav a:focus, nav a:hover {
+            outline: 3px solid #FFFF00;
+            background-color: #002244;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        /* Indicador visual além da cor */
+        .alert-box {
+            border-left: 6px solid var(--accent-color);
+            padding: 15px;
+            background: #F0F0F0;
+        }
+
+        .chart-container {
+            position: relative;
+            max-width: 600px;
+            margin: auto;
+        }
+    </style>
 </head>
 <body>
 
@@ -34,13 +127,13 @@
             <h2>Mutações no Cromossomo X e Prevalência por Sexo</h2>
             
             <div class="alert-box" role="note">
-                <strong>Nota Biológica:</strong> O daltonismo afeta <strong>predominantemente homens</strong> devido ao seu padrão de herança genética recessiva ligada ao sexo.
+                <strong>Nota Biológica:</strong> Diferente do padrão de várias condições genéticas, o daltonismo afeta <strong>predominantemente homens</strong>, e não mulheres.
             </div>
 
-            <p>Isso ocorre porque os genes responsáveis pelos receptores das cores vermelho e verde ficam no <strong>cromossomo X</strong>:</p>
+            <p>Isso ocorre porque o gene responsável pela recepção das cores vermelho e verde está localizado no <strong>cromossomo X</strong>:</p>
             <ul>
-                <li><strong>Homens (XY):</strong> Possuem apenas um cromossomo X. Se ele tiver a mutação, o homem <em>será daltônico</em>.</li>
-                <li><strong>Mulheres (XX):</strong> Possuem dois cromossomos X. Para uma mulher ser daltônica, ela precisa herdar a mutação <em>nos dois cromossomos X</em>. Se tiver em apenas um, será apenas portadora sem apresentar a condição (~0,5% dos casos).</li>
+                <li><strong>Homens (XY):</strong> Possuem apenas um cromossomo X. Se esse cromossomo tiver a mutação, o homem <em>será daltônico</em>.</li>
+                <li><strong>Mulheres (XX):</strong> Possuem dois cromossomos X. Para que uma mulher seja daltônica, ela precisa herdar a mutação <em>em ambos os cromossomos X</em>. Se tiver a mutação em apenas um, ela será apenas portadora assintomática.</li>
             </ul>
         </section>
 
@@ -68,6 +161,39 @@
 
     </main>
 
-    <script src="script.js"></script>
+    <script>
+        // Gráfico acessível com Chart.js usando Flat Colors e alto contraste
+        const ctx = document.getElementById('graficoDaltonismo').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Homens Globalmente', 'Mulheres Globalmente'],
+                datasets: [{
+                    label: 'Porcentagem da População Afetada (%)',
+                    data: [8.0, 0.5],
+                    backgroundColor: ['#005A9C', '#D9381E'],
+                    borderColor: ['#000000', '#000000'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        labels: { color: '#1A1A1A', font: { size: 14, weight: 'bold' } }
+                    }
+                },
+                scales: {
+                    y: {
+                        ticks: { color: '#1A1A1A' },
+                        beginAtZero: true
+                    },
+                    x: {
+                        ticks: { color: '#1A1A1A' }
+                    }
+                }
+            }
+        });
+    </script>
 </body>
 </html>
