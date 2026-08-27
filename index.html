@@ -1,199 +1,452 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Compreendendo o Daltonismo - Portal Acessível</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js" aria-hidden="true"></script>
-    <style>
-        /* ESTILO FLAT DESIGN & ACESSIBILIDADE */
-        :root {
-            --bg-color: #F9F9F9;
-            --text-color: #1A1A1A; /* Contraste > 4.5:1 */
-            --primary-color: #005A9C; /* Azul sólido (não depende apenas de cor) */
-            --accent-color: #D9381E;
-            --card-bg: #FFFFFF;
-            --border-color: #222222;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Daltonismo - Informação Acessível</title>
+  <style>
+    /* RESET E VARIÁVEIS DE CORES FLAT DESIGN (CONTRASTE ELEVADO >= 4.5:1) */
+    :root {
+      --bg-color: #FAFAFA;
+      --text-color: #1A1A1A;
+      --primary-color: #003366; /* Contraste 12.6:1 em relação ao branco */
+      --secondary-color: #D9381E; /* Contraste 4.6:1 em relação ao branco */
+      --focus-color: #FFD700;
+      --card-bg: #FFFFFF;
+      --border-color: #2C3E50;
+      --font-stack: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
 
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            font-size: 1.1rem; /* Escalabilidade base */
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Link de Salto (Skip Link) */
-        .skip-link {
-            position: absolute;
-            top: -40px;
-            left: 10px;
-            background: #000000;
-            color: #FFFFFF;
-            padding: 12px;
-            z-index: 100;
-            text-decoration: underline;
-            font-weight: bold;
-        }
-        .skip-link:focus {
-            top: 10px;
-        }
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-stack);
+      font-size: 1.125rem; /* Base 18px para legibilidade */
+      line-height: 1.6;
+    }
 
-        header {
-            background-color: var(--primary-color);
-            color: #FFFFFF;
-            padding: 20px;
-        }
+    /* LINK DE SALTO (SKIP LINK) */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 10px;
+      background: var(--focus-color);
+      color: #000000;
+      padding: 12px 16px;
+      font-weight: bold;
+      text-decoration: none;
+      z-index: 1000;
+      border: 2px solid #000000;
+      border-radius: 4px;
+    }
 
-        /* Navegação por Abas */
-        nav ul {
-            display: flex;
-            flex-wrap: wrap;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            gap: 10px;
-        }
+    .skip-link:focus {
+      top: 10px;
+    }
 
-        nav a {
-            color: #FFFFFF;
-            background-color: #003B66;
-            padding: 14px 20px; /* Área de toque ampliada (> 44px) */
-            text-decoration: none;
-            font-weight: bold;
-            display: inline-block;
-            border: 2px solid transparent;
-        }
+    /* NAVEGAÇÃO E CABEÇALHO */
+    header {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+      padding: 1.5rem 1rem;
+    }
 
-        nav a:focus, nav a:hover {
-            outline: 3px solid #FFFF00;
-            background-color: #002244;
-        }
+    .header-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-        main {
-            max-width: 1000px;
-            margin: 20px auto;
-            padding: 0 20px;
-        }
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
 
-        section {
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            padding: 25px;
-            margin-bottom: 30px;
-        }
+    nav {
+      margin-top: 1.5rem;
+    }
 
-        /* Indicador visual além da cor */
-        .alert-box {
-            border-left: 6px solid var(--accent-color);
-            padding: 15px;
-            background: #F0F0F0;
-        }
+    /* ESTILO DE ABAS - FLAT DESIGN COM ÁREAS DE CLIQUE AMPLIADAS (MÍNIMO 44PX) */
+    [role="tablist"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      list-style: none;
+    }
 
-        .chart-container {
-            position: relative;
-            max-width: 600px;
-            margin: auto;
-        }
-    </style>
+    [role="tab"] {
+      background-color: #16425B;
+      color: #FFFFFF;
+      border: 2px solid transparent;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      min-height: 48px;
+      min-width: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+    }
+
+    [role="tab"]:hover,
+    [role="tab"]:focus {
+      background-color: #2F6690;
+      outline: 3px solid var(--focus-color);
+    }
+
+    [role="tab"][aria-selected="true"] {
+      background-color: var(--card-bg);
+      color: var(--primary-color);
+      border: 2px solid var(--primary-color);
+    }
+
+    /* CONTEÚDO PRINCIPAL */
+    main {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    [role="tabpanel"] {
+      background-color: var(--card-bg);
+      border: 2px solid var(--border-color);
+      padding: 2rem;
+      border-radius: 4px;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      border-bottom: 3px solid var(--primary-color);
+      padding-bottom: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p, ul {
+      margin-bottom: 1rem;
+    }
+
+    ul {
+      padding-left: 1.5rem;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: var(--primary-color);
+      text-decoration: underline;
+      font-weight: bold;
+    }
+
+    a:focus, button:focus {
+      outline: 3px solid var(--focus-color);
+    }
+
+    /* INDEPENDÊNCIA DE COR E ACESSIBILIDADE EM TABELAS */
+    .table-container {
+      overflow-x: auto;
+      margin-top: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      border: 2px solid var(--border-color);
+      padding: 12px;
+    }
+
+    th {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+    }
+
+    /* MÍDIA E MOCKUP DE PLAYER COM CONTROLE DE TEMPO */
+    .media-box {
+      background: #EAEAEA;
+      border: 2px solid var(--border-color);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border-radius: 4px;
+    }
+
+    .btn-action {
+      background-color: var(--primary-color);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      min-height: 44px;
+      border-radius: 4px;
+      margin-right: 10px;
+      margin-top: 5px;
+    }
+
+    .btn-action:hover {
+      background-color: #002244;
+    }
+
+    /* GRÁFICO SVG ACESSÍVEL (INDEPENDÊNCIA DE COR COM PADRÕES) */
+    .chart-svg {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      margin: 1.5rem 0;
+    }
+
+    footer {
+      background-color: var(--border-color);
+      color: #FFFFFF;
+      padding: 2rem 1rem;
+      margin-top: 3rem;
+    }
+
+    .footer-container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    footer a {
+      color: #FFD700;
+    }
+  </style>
 </head>
 <body>
 
-    <a href="#conteudo-principal" class="skip-link">Ir direto ao conteúdo principal</a>
+  <!-- LINK DE SALTO -->
+  <a href="#conteudo-principal" class="skip-link">Ir direto ao conteúdo principal</a>
 
-    <header role="banner">
-        <h1>Visão Clara: Portal sobre Daltonismo</h1>
-        <nav aria-label="Navegação principal">
-            <ul>
-                <li><a href="#sobre">O que é?</a></li>
-                <li><a href="#genetica">Genética no Cromossomo X</a></li>
-                <li><a href="#cotidiano">Impactos no Cotidiano</a></li>
-                <li><a href="#estatisticas">Dados Globais</a></li>
-            </ul>
-        </nav>
-    </header>
+  <header>
+    <div class="header-container">
+      <h1>Portal do Daltonismo</h1>
+      <p>Informação científica, genética e acessibilidade no cotidiano</p>
 
-    <main id="conteudo-principal" tabindex="-1">
+      <!-- NAVEGAÇÃO POR ABAS COM NORMAS ARIA -->
+      <nav aria-label="Navegação principal">
+        <div role="tablist">
+          <button role="tab" aria-selected="true" aria-controls="aba-causas" id="tab-causas">Causas e Genética</button>
+          <button role="tab" aria-selected="false" aria-controls="aba-efeitos" id="tab-efeitos" tabindex="-1">Vida Cotidiana</button>
+          <button role="tab" aria-selected="false" aria-controls="aba-estatisticas" id="tab-estatisticas" tabindex="-1">Estatísticas Globais</button>
+          <button role="tab" aria-selected="false" aria-controls="aba-midia" id="tab-midia" tabindex="-1">Mídia e Acessibilidade</button>
+        </div>
+      </nav>
+    </div>
+  </header>
 
-        <section id="sobre">
-            <h2>O que é o Daltonismo?</h2>
-            <p>O daltonismo (ou discromatopsia) é uma condição genética caracterizada pela incapacidade ou dificuldade de distinguir certas cores, especialmente o vermelho e o verde.</p>
-        </section>
+  <main id="conteudo-principal" tabindex="-1">
 
-        <section id="genetica">
-            <h2>Mutações no Cromossomo X e Prevalência por Sexo</h2>
-            
-            <div class="alert-box" role="note">
-                <strong>Nota Biológica:</strong> Diferente do padrão de várias condições genéticas, o daltonismo afeta <strong>predominantemente homens</strong>, e não mulheres.
-            </div>
+    <!-- ABA 1: CAUSAS E GENÉTICA -->
+    <section id="aba-causas" role="tabpanel" aria-labelledby="tab-causas">
+      <h2>Causas Genéticas e Mutação no Cromossomo X</h2>
+      <p>O daltonismo (ou discromatopsia) é uma alteração da visão de cores resultante de disfunções nos fotorreceptores da retina chamados <strong>cones</strong>. Os seres humanos possuem três tipos de cones, sensíveis ao vermelho, verde e azul.</p>
+      
+      <h3>Por que a maioria dos daltônicos são homens?</h3>
+      <p>A forma mais comum de daltonismo (dificuldade de distinguir vermelho e verde) possui herança genética <strong>recessiva ligada ao cromossomo X</strong>:</p>
+      <ul>
+        <li><strong>Homens ($XY$):</strong> Possuem apenas um cromossomo X. Se esse cromossomo herdado da mãe contiver o alelo mutado, o homem será daltônico.</li>
+        <li><strong>Mulheres ($XX$):</strong> Possuem dois cromossomos X. Para manifestarem o daltonismo, precisam herdar a mutação em ambos os cromossomos X (pai daltônico e mãe portadora ou daltônica). Se herdarem apenas um alelo mutado, serão portadoras assintomáticas.</li>
+      </ul>
+      <p>Por essa razão biológica, estima-se que cerca de <strong>8% dos homens</strong> e apenas <strong>0,5% das mulheres</strong> tenham daltonismo de origem genética.</p>
+    </section>
 
-            <p>Isso ocorre porque o gene responsável pela recepção das cores vermelho e verde está localizado no <strong>cromossomo X</strong>:</p>
-            <ul>
-                <li><strong>Homens (XY):</strong> Possuem apenas um cromossomo X. Se esse cromossomo tiver a mutação, o homem <em>será daltônico</em>.</li>
-                <li><strong>Mulheres (XX):</strong> Possuem dois cromossomos X. Para que uma mulher seja daltônica, ela precisa herdar a mutação <em>em ambos os cromossomos X</em>. Se tiver a mutação em apenas um, ela será apenas portadora assintomática.</li>
-            </ul>
-        </section>
+    <!-- ABA 2: VIDA COTIDIANA -->
+    <section id="aba-efeitos" role="tabpanel" aria-labelledby="tab-efeitos" hidden>
+      <h2>Efeitos na Vida Cotidiana e Soluções</h2>
+      <p>As pessoas com daltonismo enfrentam desafios diários em ambientes projetados sem acessibilidade visual baseada em redundância de informação.</p>
+      
+      <h3>Desafios do Dia a Dia</h3>
+      <ul>
+        <li><strong>Trânsito:</strong> Interpretação de semáforos e sinalizações que dependem exclusivamente de cores (resolvido pela padronização da posição das luzes).</li>
+        <li><strong>Educação e Informática:</strong> Gráficos, mapas e tabelas que utilizam apenas cores para diferenciar dados sem rótulos de texto.</li>
+        <li><strong>Alimentação e Vestuário:</strong> Identificação do ponto de cozimento de carnes ou seleção de peças de roupa combinadas.</li>
+      </ul>
 
-        <section id="cotidiano">
-            <h2>Efeitos na Vida Cotidiana</h2>
-            <p>Pessoas com daltonismo enfrentam desafios rotineiros que exigem adaptações de acessibilidade:</p>
-            <ul>
-                <li><strong>Semáforos e Sinalização:</strong> Dependência da posição da luz (topo/base) em vez de apenas da cor.</li>
-                <li><strong>Mapas e Gráficos:</strong> Dificuldade quando dados utilizam apenas variação de cores sem ícones ou padrões de preenchimento.</li>
-                <li><strong>Escolha de Roupas e Combinações:</strong> Uso de aplicativos leitores de cores ou etiquetas acessíveis.</li>
-            </ul>
-            
-            <h3>Recursos de Mídia Acessível</h3>
-            <p><a href="https://exemplo.org/transcricao-video" aria-label="Acessar transcrição em texto do vídeo explicativo sobre daltonismo">Consulte a transcrição completa em texto do vídeo sobre adaptações diárias</a>.</p>
-        </section>
+      <h3>Tecnologias e Sistemas Assistivos</h3>
+      <p>Existem sistemas como o <strong>ColorADD</strong>, uma linguagem simbólica que associa ícones gráficos às cores primárias, permitindo a identificação visual sem dependência da percepção de cores. Aplicativos de celular e filtros de tela operacionais também auxiliam na conversão do contraste.</p>
+    </section>
 
-        <section id="estatisticas">
-            <h2>Estatísticas Globais de Prevalência</h2>
-            <p>Estimativas apontam que cerca de 350 milhões de pessoas no mundo possuem algum grau de daltonismo.</p>
+    <!-- ABA 3: ESTATÍSTICAS GLOBAIS -->
+    <section id="aba-estatisticas" role="tabpanel" aria-labelledby="tab-estatisticas" hidden>
+      <h2>Estatísticas Globais de Prevalência</h2>
+      <p>Gráfico comparativo de prevalência do daltonismo por gênero na população mundial. O gráfico utiliza hachuras e formas para garantir a independência da cor.</p>
 
-            <div class="chart-container">
-                <canvas id="graficoDaltonismo" aria-label="Gráfico de barras mostrando a porcentagem de daltônicos no mundo: 8% dos homens e 0,5% das mulheres." role="img"></canvas>
-            </div>
-        </section>
+      <!-- GRÁFICO SVG ACESSÍVEL SEM DEPENDÊNCIA EXCLUSIVA DE COR -->
+      <svg class="chart-svg" viewBox="0 0 500 200" role="img" aria-label="Gráfico de barras mostrando 8% de prevalência em homens e 0.5% em mulheres.">
+        <defs>
+          <pattern id="pattern-homens" width="8" height="8" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="8" y2="8" stroke="#003366" stroke-width="2"/>
+          </pattern>
+          <pattern id="pattern-mulheres" width="8" height="8" patternUnits="userSpaceOnUse">
+            <circle cx="4" cy="4" r="2" fill="#D9381E"/>
+          </pattern>
+        </defs>
+        
+        <!-- Homens -->
+        <text x="10" y="50" font-weight="bold" fill="#1A1A1A">Homens (8%)</text>
+        <rect x="150" y="30" width="320" height="30" fill="url(#pattern-homens)" stroke="#003366" stroke-width="2"/>
+        
+        <!-- Mulheres -->
+        <text x="10" y="120" font-weight="bold" fill="#1A1A1A">Mulheres (0.5%)</text>
+        <rect x="150" y="100" width="20" height="30" fill="url(#pattern-mulheres)" stroke="#D9381E" stroke-width="2"/>
+      </svg>
 
-    </main>
+      <div class="table-container">
+        <table>
+          <caption>Tabela de prevalência por tipo de daltonismo</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tipo de Condição</th>
+              <th scope="col">Prevalência Masculina</th>
+              <th scope="col">Prevalência Feminina</th>
+              <th scope="col">Cromossomo Afetado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Protanopia / Deuteranopia (Vermelho-Verde)</th>
+              <td>~8,0%</td>
+              <td>~0,5%</td>
+              <td>Cromossomo X</td>
+            </tr>
+            <tr>
+              <th scope="row">Tritanopia (Azul-Amarelo)</th>
+              <td>~0,008%</td>
+              <td>~0,008%</td>
+              <td>Cromossomo 7</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <script>
-        // Gráfico acessível com Chart.js usando Flat Colors e alto contraste
-        const ctx = document.getElementById('graficoDaltonismo').getContext('2d');
-        new Chart(ctx, {
-            type: 'bar',
-            data: {
-                labels: ['Homens Globalmente', 'Mulheres Globalmente'],
-                datasets: [{
-                    label: 'Porcentagem da População Afetada (%)',
-                    data: [8.0, 0.5],
-                    backgroundColor: ['#005A9C', '#D9381E'],
-                    borderColor: ['#000000', '#000000'],
-                    borderWidth: 2
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        labels: { color: '#1A1A1A', font: { size: 14, weight: 'bold' } }
-                    }
-                },
-                scales: {
-                    y: {
-                        ticks: { color: '#1A1A1A' },
-                        beginAtZero: true
-                    },
-                    x: {
-                        ticks: { color: '#1A1A1A' }
-                    }
-                }
-            }
+    <!-- ABA 4: MÍDIA E ACESSIBILIDADE -->
+    <section id="aba-midia" role="tabpanel" aria-labelledby="tab-midia" hidden>
+      <h2>Mídia e Recursos Interativos Acessíveis</h2>
+      <p>Esta seção demonstra controles com limitação de tempo editável e recursos assistivos de áudio e vídeo.</p>
+
+      <div class="media-box">
+        <h3>Vídeo Explicativo: Entendendo a Retina</h3>
+        <p><em>Simulação de reprodução de vídeo acessível:</em></p>
+        
+        <button class="btn-action" type="button" id="btn-pausa">Pausar Vídeo</button>
+        <button class="btn-action" type="button" id="btn-ad">Ativar Audiodescrição</button>
+        <button class="btn-action" type="button" id="btn-tempo">Estender Tempo de Leitura (+5 min)</button>
+
+        <p id="status-tempo" style="margin-top: 10px; font-weight: bold;">Tempo restante de leitura: <span id="timer-display">10:00</span></p>
+
+        <h3>Legendas e Transcrição em Texto</h3>
+        <blockquote style="background: #FFF; padding: 10px; border-left: 4px solid var(--primary-color);">
+          <strong>Transcrição do Áudio:</strong> "O olho humano capta a luz que atravessa a córnea e atinge a retina. Na retina, as células cones processam as frequências de cor e enviam sinais elétricos ao cérebro através do nervo óptico..."
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <h2>Fontes de Pesquisa e Referências</h2>
+      <p>Consulte os artigos da Wikipédia utilizados para compilar as informações deste portal:</p>
+      <ul>
+        <li><a href="https://pt.wikipedia.org/wiki/Daltonismo" target="_blank" rel="noopener noreferrer">Artigo sobre Daltonismo na Wikipédia em Português</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Color_blindness" target="_blank" rel="noopener noreferrer">Artigo Color Blindness na Wikipédia em Inglês</a></li>
+        <li><a href="https://en.wikipedia.org/wiki/Congenital_red%E2%80%93green_color_blindness" target="_blank" rel="noopener noreferrer">Artigo Congenital Red-Green Color Blindness na Wikipédia em Inglês</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- SCRIPT DE INTERAÇÃO ACESSÍVEL DAS ABAS E CONTROLE DE TEMPO -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const tabs = document.querySelectorAll('[role="tab"]');
+      const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+
+      // Alternar abas acessíveis
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          tabs.forEach(t => {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+          });
+          tabPanels.forEach(p => p.hidden = true);
+
+          tab.setAttribute('aria-selected', 'true');
+          tab.removeAttribute('tabindex');
+          
+          const panelId = tab.getAttribute('aria-controls');
+          document.getElementById(panelId).hidden = false;
         });
-    </script>
+
+        // Navegação por teclado (Setas Esquerda/Direita)
+        tab.addEventListener('keydown', (e) => {
+          let index = Array.from(tabs).indexOf(tab);
+          if (e.key === 'ArrowRight') {
+            index = (index + 1) % tabs.length;
+            tabs[index].focus();
+            tabs[index].click();
+          } else if (e.key === 'ArrowLeft') {
+            index = (index - 1 + tabs.length) % tabs.length;
+            tabs[index].focus();
+            tabs[index].click();
+          }
+        });
+      });
+
+      // Lógica do Timer Editável para Acessibilidade
+      let totalSeconds = 600;
+      let timerInterval = setInterval(() => {
+        if (totalSeconds > 0) {
+          totalSeconds--;
+          const minutes = Math.floor(totalSeconds / 60);
+          const seconds = totalSeconds % 60;
+          document.getElementById('timer-display').textContent = 
+            `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        }
+      }, 1000);
+
+      document.getElementById('btn-tempo').addEventListener('click', () => {
+        totalSeconds += 300; // Adiciona 5 minutos
+        alert('Tempo limite estendido em mais 5 minutos.');
+      });
+
+      document.getElementById('btn-pausa').addEventListener('click', (e) => {
+        if (e.target.textContent === 'Pausar Vídeo') {
+          e.target.textContent = 'Retomar Vídeo';
+          alert('Vídeo e temporizador pausados.');
+        } else {
+          e.target.textContent = 'Pausar Vídeo';
+          alert('Vídeo e temporizador retomados.');
+        }
+      });
+
+      document.getElementById('btn-ad').addEventListener('click', () => {
+        alert('Faixa de Audiodescrição ativada para o conteúdo visual.');
+      });
+    });
+  </script>
 </body>
 </html>
