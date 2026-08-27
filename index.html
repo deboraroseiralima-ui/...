@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compreendendo o Daltonismo - Portal Acessível</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" aria-hidden="true"></script>
+</head>
+<body>
+
+    <a href="#conteudo-principal" class="skip-link">Ir direto ao conteúdo principal</a>
+
+    <header role="banner">
+        <h1>Visão Clara: Portal sobre Daltonismo</h1>
+        <nav aria-label="Navegação principal">
+            <ul>
+                <li><a href="#sobre">O que é?</a></li>
+                <li><a href="#genetica">Genética no Cromossomo X</a></li>
+                <li><a href="#cotidiano">Impactos no Cotidiano</a></li>
+                <li><a href="#estatisticas">Dados Globais</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+        <section id="sobre">
+            <h2>O que é o Daltonismo?</h2>
+            <p>O daltonismo (ou discromatopsia) é uma condição genética caracterizada pela incapacidade ou dificuldade de distinguir certas cores, especialmente o vermelho e o verde.</p>
+        </section>
+
+        <section id="genetica">
+            <h2>Mutações no Cromossomo X e Prevalência por Sexo</h2>
+            
+            <div class="alert-box" role="note">
+                <strong>Nota Biológica:</strong> O daltonismo afeta <strong>predominantemente homens</strong> devido ao seu padrão de herança genética recessiva ligada ao sexo.
+            </div>
+
+            <p>Isso ocorre porque os genes responsáveis pelos receptores das cores vermelho e verde ficam no <strong>cromossomo X</strong>:</p>
+            <ul>
+                <li><strong>Homens (XY):</strong> Possuem apenas um cromossomo X. Se ele tiver a mutação, o homem <em>será daltônico</em>.</li>
+                <li><strong>Mulheres (XX):</strong> Possuem dois cromossomos X. Para uma mulher ser daltônica, ela precisa herdar a mutação <em>nos dois cromossomos X</em>. Se tiver em apenas um, será apenas portadora sem apresentar a condição (~0,5% dos casos).</li>
+            </ul>
+        </section>
+
+        <section id="cotidiano">
+            <h2>Efeitos na Vida Cotidiana</h2>
+            <p>Pessoas com daltonismo enfrentam desafios rotineiros que exigem adaptações de acessibilidade:</p>
+            <ul>
+                <li><strong>Semáforos e Sinalização:</strong> Dependência da posição da luz (topo/base) em vez de apenas da cor.</li>
+                <li><strong>Mapas e Gráficos:</strong> Dificuldade quando dados utilizam apenas variação de cores sem ícones ou padrões de preenchimento.</li>
+                <li><strong>Escolha de Roupas e Combinações:</strong> Uso de aplicativos leitores de cores ou etiquetas acessíveis.</li>
+            </ul>
+            
+            <h3>Recursos de Mídia Acessível</h3>
+            <p><a href="https://exemplo.org/transcricao-video" aria-label="Acessar transcrição em texto do vídeo explicativo sobre daltonismo">Consulte a transcrição completa em texto do vídeo sobre adaptações diárias</a>.</p>
+        </section>
+
+        <section id="estatisticas">
+            <h2>Estatísticas Globais de Prevalência</h2>
+            <p>Estimativas apontam que cerca de 350 milhões de pessoas no mundo possuem algum grau de daltonismo.</p>
+
+            <div class="chart-container">
+                <canvas id="graficoDaltonismo" aria-label="Gráfico de barras mostrando a porcentagem de daltônicos no mundo: 8% dos homens e 0,5% das mulheres." role="img"></canvas>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
